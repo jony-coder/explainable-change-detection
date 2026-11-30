@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+.venv/
+venv/
+data/
+.DS_Store
+
+# local tool folders and demo output
+.agents/
+.claude/
+report/

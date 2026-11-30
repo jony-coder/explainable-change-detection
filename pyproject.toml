@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "explainable-change-detection"
+version = "0.1.0"
+description = "Detect, explain and faithfulness-test change points in multivariate time series"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Jahid Hasan Jony" }]
+requires-python = ">=3.10"
+keywords = ["explainable AI", "XAI", "integrated gradients", "change point detection",
+            "time series", "faithfulness", "trustworthy AI", "anomaly detection"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy>=1.24", "pandas>=2.0", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.30"]
+torch = ["torch>=2.1"]
+dev = ["pytest>=7", "pytest-cov", "ruff>=0.4", "tabulate"]
+
+[project.scripts]
+xcd = "xcd.cli:main"
+
+[project.urls]
+Repository = "https://github.com/jony-coder/explainable-change-detection"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
